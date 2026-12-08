@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shaded Ghana | Eyewear, Fragrance &amp; Lifestyle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171714;
+      --ink-soft: #4e4a42;
+      --gold: #c7a36a;
+      --gold-light: #d6b47b;
+      --gold-dark: #9a763f;
+      --cream: #f7f4ed;
+      --cream-alt: #efeae0;
+      --surface: #ffffff;
+      --border: #e5ddd0;
+      --shadow-sm: 0 6px 20px rgba(23, 23, 20, 0.06);
+      --shadow-lg: 0 20px 45px rgba(23, 23, 20, 0.14);
+      --radius: 12px;
+      --transition: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      margin-top: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Top Announcement Bar */
+    .topbar {
+      background: #0c0c0a;
+      color: #d8ccb8;
+      font-size: 12px;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(199, 163, 106, 0.18);
+    }
+
+    .topbar span strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: rgba(17, 17, 17, 0.97);
+      backdrop-filter: blur(8px);
+      color: #f5ead8;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(199, 163, 106, 0.2);
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 20px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #f5ead8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      position: relative;
+      padding: 4px 0;
+      transition: color var(--transition);
+    }
+
+    nav a:hover,
+    nav a.active-link {
+      color: var(--gold);
+    }
+
+    nav a.active-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(245, 234, 216, 0.3);
+      color: #f5ead8;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      min-height: 75vh;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 490px;
+      padding: 90px 8%;
+      color: #ffffff;
+      background:
+        linear-gradient(95deg, rgba(14, 14, 12, 0.88) 0%, rgba(14, 14, 12, 0.62) 55%, rgba(14, 14, 12, 0.28) 100%),
+        url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=1500') center/cover;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-inner {
+      max-width: 620px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 68px);
+      line-height: 1.03;
+      margin: 14px 0 18px;
+    }
+
+    .hero p {
+      max-width: 480px;
+      line-height: 1.65;
+      color: #ece4d6;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .eyebrow {
+      letter-spacing: 3px;
+      color: var(--gold-dark);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #15130f;
+      padding: 13px 22px;
+      text-decoration: none;
+      border: 0;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #f5ead8;
+    }
+
+    .btn-dark:hover {
+      background: #2b2b26;
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 12px;
+    }
+
+    .wrap {
+      padding: 56px 6%;
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .muted {
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    .section-head h2,
+    .section-head h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin: 8px 0 10px;
+    }
+
+    /* Value Strip */
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .perk {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .perk-num {
+      color: var(--gold-dark);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .perk h3 {
+      margin: 6px 0 8px;
+      font-size: 19px;
+    }
+
+    /* Category Tiles */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .tile {
+      height: 230px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 22px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 22px;
+      text-decoration: none;
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .tile:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Visit Banner on Home */
+    .visit-banner {
+      background: var(--ink);
+      color: #f5ead8;
+      border-radius: var(--radius);
+      padding: 34px;
+      margin-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(199, 163, 106, 0.25);
+    }
+
+    .visit-banner h2 {
+      color: #ffffff;
+      font-size: clamp(24px, 3.5vw, 32px);
+      margin: 6px 0 8px;
+    }
+
+    .visit-banner p {
+      margin: 0;
+      color: #d6cbb8;
+      max-width: 580px;
+    }
+
+    /* About & Contact Layouts */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .split img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      object-fit: cover;
+      max-height: 460px;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .stat-box span {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .contact-hero {
+      background: #171714;
+      color: #f5ead8;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .contact-hero .eyebrow {
+      color: var(--gold);
+    }
+
+    .contact-hero h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      margin: 10px 0 12px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      margin-top: -26px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+      color: var(--ink-soft);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d4c9b8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fcfbf8;
+      color: var(--ink);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+    }
+
+    .info-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .info-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .hours-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      color: var(--ink-soft);
+    }
+
+    .hours-row strong {
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      background: #111111;
+      color: #bfb4a3;
+      padding: 40px 6% 24px;
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      max-width: 1180px;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 28px;
+    }
+
+    .footer-grid h4 {
+      color: #f5ead8;
+      margin: 0 0 12px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: #bfb4a3;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 12px;
+      color: #968b7a;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .perks {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        display: none;
+      }
+
+      header {
+        padding: 14px 5%;
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 420px;
+        padding: 64px 6%;
+      }
+
+      .tiles {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .tile {
+        height: 165px;
+        font-size: 18px;
+      }
+
+      .split,
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .wrap {
+        padding: 38px 5%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span><strong>Shaded Ghana</strong> · Dansoman Control, Accra, Ghana</span>
+    <span>Mon–Fri: <strong>9:00 AM – 7:00 PM</strong> · Sat: <strong>10:00 AM – 7:00 PM</strong> · WhatsApp: <strong>+233 24 393 6908</strong></span>
+  </div>
+
+  <header>
+    <a class="logo" href="#home" data-page="home">SHADED <span>GHANA</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home" data-page="home">Home</a>
+      <a href="#about" data-page="about">About Us</a>
+      <a href="#contact" data-page="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-inner">
+          <div class="eyebrow">EYEWEAR · FRAGRANCE · LIFESTYLE</div>
+          <h1>LOOK GOOD.<br><span style="color:var(--gold-light)">FEEL GOOD.</span></h1>
+          <p>Shaded Ghana brings together bold everyday eyewear and memorable fragrances crafted for warm days, city nights, and effortless confidence.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#about" data-page="about">ABOUT US</a>
+            <a class="btn btn-outline" href="#contact" data-page="contact">GET IN TOUCH</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="center section-head">
+          <div class="eyebrow">CURATED FOR YOU</div>
+          <h2>Signature Style &amp; Scent</h2>
+          <p class="muted">Style has no gender. Explore our world of timeless shades and rich fragrances rooted in Accra.</p>
+        </div>
+
+        <div class="tiles">
+          <a class="tile" href="#contact" data-page="contact" style="background-image:linear-gradient(0deg,rgba(12,12,10,0.82),rgba(12,12,10,0.12)),url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800')">
+            <span>SUNGLASSES →</span>
+          </a>
+          <a class="tile" href="#contact" data-page="contact" style="background-image:linear-gradient(0deg,rgba(12,12,10,0.82),rgba(12,12,10,0.12)),url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=800')">
+            <span>PERFUMES →</span>
+          </a>
+        </div>
+
+        <div class="perks">
+          <div class="perk">
+            <div class="perk-num">01</div>
+            <h3>Everyday Eyewear</h3>
+            <p class="muted">Clean silhouettes and sun-ready frames designed to complement daily wear and standout occasions.</p>
+          </div>
+          <div class="perk">
+            <div class="perk-num">02</div>
+            <h3>Lasting Fragrances</h3>
+            <p class="muted">Warm, refined scents chosen to leave a lasting impression from morning meetings to evening outings.</p>
+          </div>
+          <div class="perk">
+            <div class="perk-num">03</div>
+            <h3>Personal Styling &amp; Care</h3>
+            <p class="muted">Reach out directly on WhatsApp or Instagram for personal recommendations and brand updates.</p>
+          </div>
+        </div>
+
+        <div class="visit-banner">
+          <div>
+            <div class="eyebrow" style="color:var(--gold)">DANSOMAN CONTROL, ACCRA</div>
+            <h2>Connect With Shaded Ghana</h2>
+            <p>Open Mondays – Friday (9:00 AM – 7:00 PM) and Saturdays (10:00 AM – 7:00 PM). Message us on WhatsApp or follow us on Instagram.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn" target="_blank" rel="noopener" href="https://wa.me/233243936908?text=Hello%20Shaded%20Ghana%2C%20I%20would%20like%20to%20connect%20with%20you.">WHATSAPP US</a>
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://instagram.com/shadedgh_">@SHADEDGH_</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US PAGE -->
+    <section id="about" class="page">
+      <div class="wrap split">
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=900" alt="Shaded Ghana eyewear editorial">
+        <div>
+          <div class="eyebrow">OUR STORY</div>
+          <h1 style="font-size:clamp(32px,4.5vw,44px);margin:8px 0 14px;">Style is a statement.</h1>
+          <p class="muted">Shaded Ghana is a lifestyle brand dedicated to elevating everyday style through expressive eyewear and signature fragrances. We believe small details—the right frames in the afternoon sun or a scent that lingers—shape how you show up in the world.</p>
+          <p class="muted">Based in <strong>Dansoman Control, Accra, Ghana</strong>, we focus on approachable luxury, clean aesthetics, and genuine connection with our community.</p>
+
+          <div class="about-highlights">
+            <div class="stat-box">
+              <strong>Dansoman Control</strong>
+              <span>Accra, Ghana</span>
+            </div>
+            <div class="stat-box">
+              <strong>Mon – Sat</strong>
+              <span>Open to Connect</span>
+            </div>
+            <div class="stat-box">
+              <strong>@shadedgh_</strong>
+              <span>Instagram &amp; WhatsApp</span>
+            </div>
+          </div>
+
+          <div class="hours-block">
+            <div class="eyebrow" style="margin-bottom:6px;">BUSINESS HOURS</div>
+            <div class="hours-row"><strong>Mondays – Friday</strong><span>9:00 AM – 7:00 PM</span></div>
+            <div class="hours-row"><strong>Saturdays</strong><span>10:00 AM – 7:00 PM</span></div>
+            <div class="hours-row"><strong>Sundays</strong><span>Closed</span></div>
+          </div>
+
+          <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn" href="#contact" data-page="contact">CONTACT US</a>
+            <a class="btn btn-dark" target="_blank" rel="noopener" href="https://instagram.com/shadedgh_">FOLLOW @SHADEDGH_</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page">
+      <div class="contact-hero">
+        <div class="eyebrow">WE'RE HERE TO HELP</div>
+        <h1>Let's talk style.</h1>
+        <p style="max-width:520px;margin:0 auto;color:#d6cbb8;">Have a question about Shaded Ghana, our eyewear, or fragrances? Send us a message or reach out directly on WhatsApp and Instagram.</p>
+      </div>
+
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="panel">
+            <div class="eyebrow">SEND A MESSAGE</div>
+            <h2 style="margin:6px 0 16px;font-size:26px;">Start a WhatsApp Chat</h2>
+            <form id="inquiryForm">
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input id="senderName" type="text" placeholder="e.g. Kwame Mensah" required>
+              </div>
+              <div class="form-group">
+                <label for="topic">Topic</label>
+                <select id="topic">
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Sunglasses / Eyewear">Sunglasses / Eyewear</option>
+                  <option value="Perfumes / Fragrances">Perfumes / Fragrances</option>
+                  <option value="Collaborations & Partnerships">Collaborations &amp; Partnerships</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="messageText">Message</label>
+                <textarea id="messageText" rows="4" placeholder="How can Shaded Ghana help you?" required></textarea>
+              </div>
+              <button class="btn" type="submit" style="width:100%;">SEND VIA WHATSAPP</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="eyebrow">LOCATION &amp; SOCIALS</div>
+            <h2 style="margin:6px 0 8px;font-size:26px;">Visit or Connect</h2>
+            <p class="muted" style="margin:0 0 8px;">Reach out during business hours or connect with us online anytime.</p>
+
+            <ul class="info-list">
+              <li>
+                <strong>Location</strong>
+                <span>Dansoman Control, Accra Ghana</span>
+              </li>
+              <li>
+                <strong>WhatsApp</strong>
+                <a target="_blank" rel="noopener" href="https://wa.me/233243936908" style="font-weight:700;color:var(--gold-dark);text-decoration:none;">+233 24 393 6908</a>
+              </li>
+              <li>
+                <strong>Instagram</strong>
+                <a target="_blank" rel="noopener" href="https://instagram.com/shadedgh_" style="font-weight:700;color:var(--gold-dark);text-decoration:none;">@shadedgh_</a>
+              </li>
+            </ul>
+
+            <div class="hours-block">
+              <div class="eyebrow" style="margin-bottom:6px;">BUSINESS HOURS</div>
+              <div class="hours-row"><strong>Mondays – Friday</strong><span>9:00 AM – 7:00 PM</span></div>
+              <div class="hours-row"><strong>Saturdays</strong><span>10:00 AM – 7:00 PM</span></div>
+              <div class="hours-row"><strong>Sundays</strong><span>Closed</span></div>
+            </div>
+
+            <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/233243936908?text=Hello%20Shaded%20Ghana%2C%20I%20would%20like%20to%20make%20an%20enquiry.">CHAT ON WHATSAPP</a>
+              <a class="btn btn-dark btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dansoman+Control+Accra+Ghana">VIEW LOCATION</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px;">SHADED <span>GHANA</span></div>
+        <p style="margin:0 0 10px;line-height:1.6;">Eyewear, fragrance, and lifestyle based in Dansoman Control, Accra, Ghana.</p>
+        <p style="margin:0;color:#d8ccb8;">Mon–Fri: 9:00 AM – 7:00 PM · Sat: 10:00 AM – 7:00 PM</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="#home" data-page="home">Home</a></li>
+          <li><a href="#about" data-page="about">About Us</a></li>
+          <li><a href="#contact" data-page="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Socials &amp; Contact</h4>
+        <ul class="footer-links">
+          <li>WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/233243936908">+233 24 393 6908</a></li>
+          <li>Instagram: <a target="_blank" rel="noopener" href="https://instagram.com/shadedgh_">@shadedgh_</a></li>
+          <li>Location: Dansoman Control, Accra Ghana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      SHADED GHANA © 2026 · DANSOMAN CONTROL, ACCRA GHANA
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "233243936908";
+    const pages = [...document.querySelectorAll(".page")];
+    const navLinks = [...document.querySelectorAll("nav a[data-page]")];
+    const mainNav = document.getElementById("mainNav");
+    const menuToggle = document.getElementById("menuToggle");
+
+    function showPage() {
+      let id = location.hash.slice(1) || "home";
+      if (!pages.some((p) => p.id === id)) id = "home";
+      pages.forEach((p) => p.classList.toggle("active", p.id === id));
+      navLinks.forEach((a) => a.classList.toggle("active-link", a.dataset.page === id));
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("hashchange", showPage);
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.getElementById("inquiryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const topic = document.getElementById("topic").value;
+      const msg = document.getElementById("messageText").value.trim();
+      const text = encodeURIComponent(
+        `Hello Shaded Ghana, my name is ${name}.\nTopic: ${topic}\nMessage: ${msg}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
+    });
+
+    showPage();
+  </script>
+</body>
+</html>
